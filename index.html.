@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREPZONA SYSTEM</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: #e5e5e5;
+    font-family: monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.terminal {
+    width: 100%;
+    max-width: 650px;
+    border: 1px solid #333;
+    padding: 30px;
+    background: #0d0d0d;
+    box-shadow: 0 0 40px #ffffff08;
+}
+
+.header {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.line {
+    border-top: 1px solid #333;
+    margin: 20px 0;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.active {
+    color: #a6ff9e;
+}
+
+#clock {
+    font-size: 25px;
+    margin: 20px 0;
+    letter-spacing: 3px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #777;
+    color: white;
+    padding: 12px 20px;
+    margin-top: 25px;
+    cursor: pointer;
+    font-family: monospace;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+.footer {
+    color: #555;
+    font-size: 10px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+<div class="terminal">
+
+    <div class="header">
+        TREPZONA_OS // VERSION 1.0.0
+    </div>
+
+    <h1>TREPZONA</h1>
+    <div class="subtitle">
+        YOUR ZONE. YOUR RULES.
+    </div>
+
+    <div class="line"></div>
+
+    <div class="status">
+        <span>SYSTEM STATUS</span>
+        <span class="active" id="system">● ONLINE</span>
+    </div>
+
+    <div class="status">
+        <span>ENVIRONMENT</span>
+        <span>LOCAL</span>
+    </div>
+
+    <div class="status">
+        <span>SECURITY</span>
+        <span>ENABLED</span>
+    </div>
+
+    <div class="line"></div>
+
+    <div>LOCAL TIME:</div>
+    <div id="clock">00:00:00</div>
+
+    <div class="line"></div>
+
+    <div id="message">
+        > SYSTEM INITIALIZED
+
+        > WAITING FOR COMMAND...
+    </div>
+
+    <button onclick="executeCommand()">
+        EXECUTE COMMAND
+    </button>
+
+    <div class="footer">
+        © 2026 TREPZONA // ALL SYSTEMS OPERATIONAL
+    </div>
+
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock")
+        .textContent = now.toLocaleTimeString("en-GB");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+let commands = [
+    "> ACCESS GRANTED",
+    "> IDENTITY VERIFIED",
+    "> SYSTEM IS STABLE",
+    "> WELCOME TO YOUR ZONE",
+    "> STATUS: ACTIVE"
+];
+
+let index = 0;
+
+
+function executeCommand() {
+    document.getElementById("message").textContent =
+        commands[index];
+
+    index = (index + 1) % commands.length;
+}
+</script>
+
+</body>
+</html>
+
+
