@@ -153,7 +153,9 @@ function updateClock() {
     const now = new Date();
 
     document.getElementById("clock")
-        .textContent = now.toLocaleTimeString("en-GB");
+        .textContent = now.toLocaleTimeString("en-GB", {
+    timeZone: "Europe/Samara"
+});
 }
 
 setInterval(updateClock, 1000);
